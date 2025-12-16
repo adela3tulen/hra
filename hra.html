@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RGB Master Challenge</title>
+    <link rel="stylesheet" href="hra.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <!-- HP Section -->
+            <div class="panel hp-panel">
+                <div class="panel-label">HP</div>
+                <div class="hp-bar-container">
+                    <div class="hp-bar" id="hpBar"></div>
+                </div>
+            </div>
+
+            <!-- Global Timer -->
+            <div class="panel time-panel">
+                <div class="panel-label">ČAS HRY</div>
+                <div class="digital-display" id="globalTimer">00:00</div>
+            </div>
+
+            <!-- Target Color / Round Timer -->
+            <div class="panel target-panel" id="targetPanel">
+                <div class="panel-label">CÍL & ČAS</div>
+                <div class="target-color-display" id="targetColorDisplay">
+                    <span id="roundTimer">20</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Display Area -->
+        <div class="main-display" id="mainDisplay">
+            <div class="player-circle-container">
+                <div class="player-circle" id="playerCircle"></div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-area">
+            <!-- Red Control -->
+            <div class="control-group red">
+                <button class="arrow-btn up" onclick="adjustColor('r', 10)">▲</button>
+                <div class="color-value" id="valR">0</div>
+                <button class="arrow-btn down" onclick="adjustColor('r', -10)">▼</button>
+            </div>
+
+            <!-- Green Control -->
+            <div class="control-group green">
+                <button class="arrow-btn up" onclick="adjustColor('g', 10)">▲</button>
+                <div class="color-value" id="valG">0</div>
+                <button class="arrow-btn down" onclick="adjustColor('g', -10)">▼</button>
+            </div>
+
+            <!-- Blue Control -->
+            <div class="control-group blue">
+                <button class="arrow-btn up" onclick="adjustColor('b', 10)">▲</button>
+                <div class="color-value" id="valB">0</div>
+                <button class="arrow-btn down" onclick="adjustColor('b', -10)">▼</button>
+            </div>
+
+            <!-- Action Button -->
+            <div class="action-group">
+                <button class="action-btn" id="actionBtn">START</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div class="modal-overlay" id="gameOverModal">
+        <div class="modal-content">
+            <h2>Hra Skončila!</h2>
+            <p>Tvůj celkový čas:</p>
+            <div class="final-time" id="finalTimeDisplay">00:00</div>
+            <button class="restart-btn" onclick="location.reload()">Hrát znovu</button>
+        </div>
+    </div>
+
+    <script src="hra.js"></script>
+</body>
+
+</html>
